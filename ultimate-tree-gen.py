@@ -115,7 +115,7 @@ def build_file_tree(paths, exclude_entire_dirs=False):
     
     for path in paths:
         # Remove the root from the path
-        relative_path = path.replace(project_root, '').strip(os.sep)
+        relative_path = os.path.relpath(path, project_root)
         # Split the path into components (directories and files)
         parts = relative_path.split(os.sep)
         
